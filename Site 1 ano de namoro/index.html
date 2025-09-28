@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1 Ano Juntos ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, rgb(173, 21, 51) 50%, #1c1c1c 100%);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .conteudo {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        cabecalho {
+            text-align: center;
+            padding: 60px 0 40px;
+            color: #fff;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .titulo-principal {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+        }
+
+        .subtitulo {
+            font-size: 1.5rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        .destaque-data {
+            background: rgba(255,255,255,0.9);
+            color: #e74c3c;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 40px auto;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .destaque-data h2 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .destaque-data p {
+            font-size: 1.1rem;
+            color: #666;
+        }
+
+        .estatisticas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            margin: 50px 0;
+        }
+
+        .caixa-estatistica {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .numero-estatistica {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #e74c3c;
+            margin-bottom: 10px;
+        }
+
+        .texto-estatistica {
+            font-size: 1rem;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .memorias {
+            margin: 60px 0;
+            font-weight: 800;
+        }
+
+        .titulo-secao {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #fff;
+            margin-bottom: 40px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .grade-memoria {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .cartao-memoria {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: 0.3s;
+            font-weight: 800;
+        }
+        .cartao-memoria:hover {
+            translate: 0 -10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            background-color: #0e0e0e;
+        }
+
+        .icone-memoria {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .titulo-memoria {
+            font-size: 1.4rem;
+            color: #e74c3c;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .texto-memoria {
+            color: #666;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        .fotos {
+            margin: 60px 0;
+            text-align: center;
+        }
+
+        .galeria-fotos {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .moldura-foto {
+            background: #1c1c1c;
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .foto-exemplo {
+            width: 200px;
+            height: 160px;
+            background: linear-gradient(45deg, #ffeaa7, #fab1a0);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+        }
+
+        .foto-exemplo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* IMPORTANTE: Preenche o quadrado sem distorcer */
+            border-radius: 10px;
+            display: block;
+            border: 5px solid transparent;
+            background: linear-gradient(45deg, #ffeaa7 0%, #fab1a0 100%);
+            transition: 0.3s;
+        }
+        .foto-exemplo img:hover {
+            transform: scale(1.05);
+        }
+
+        .frases-amor {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            margin: 50px 0;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .frases-amor h2 {
+            text-align: center;
+            color: #e74c3c;
+            font-size: 2rem;
+            margin-bottom: 30px;
+        }
+
+        .lista-frases {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .item-frase {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 4px solid #e74c3c;
+            font-style: italic;
+            color: #555;
+            font-size: 1.1rem;
+        }
+
+        .secao-final {
+            background: rgba(255,255,255,0.9);
+            padding: 50px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 50px 0;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .secao-final h2 {
+            color: #e74c3c;
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+        }
+
+        .secao-final p {
+            font-size: 1.2rem;
+            color: #555;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .assinatura {
+            font-size: 1.5rem;
+            color: #e74c3c;
+            font-weight: bold;
+            margin-top: 30px;
+        }
+
+        .assinatura p {
+            background: linear-gradient(90deg, dodgerblue 35%, crimson 65%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .divisor-coracao {
+            text-align: center;
+            font-size: 2rem;
+            color: #e74c3c;
+            margin: 30px 0;
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .titulo-principal {
+                font-size: 2.5rem;
+            }
+            
+            .subtitulo {
+                font-size: 1.2rem;
+            }
+            
+            .titulo-secao {
+                font-size: 2rem;
+            }
+            
+            .grade-memoria {
+                grid-template-columns: 1fr;
+            }
+            
+            .galeria-fotos {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .estatisticas {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .conteudo {
+                padding: 15px;
+            }
+            
+            .titulo-principal {
+                font-size: 2rem;
+            }
+            
+            .estatisticas {
+                grid-template-columns: 1fr;
+            }
+            
+            .foto-exemplo {
+                width: 180px;
+                height: 140px;
+                font-size: 2.5rem;
+            }
+        }
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+        ::-webkit-scrollbar {
+            width: 5px;
+            background-color: #1c1c1c;
+        }
+        ::-webkit-scrollbar:hover {
+            width: 12px;
+        }
+        ::-webkit-scrollbar-track {
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e74c3c;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="conteudo">
+        <cabecalho>
+            <h1 class="titulo-principal">💕 1 Ano Juntos! 💕</h1>
+            <p class="subtitulo">Celebrando nosso primeiro ano de amor</p>
+        </cabecalho>
+
+        <div class="destaque-data">
+            <h2>28 de Setembro 2024</h2>
+            <p> O dia em que nossa história começou </p>
+        </div>
+
+        <div class="estatisticas">
+            <div class="caixa-estatistica">
+                <div class="numero-estatistica">365</div>
+                <div class="texto-estatistica" style="font-weight: 800;">Dias Juntos</div>
+            </div>
+            <div class="caixa-estatistica">
+                <div class="numero-estatistica">8.760</div>
+                <div class="texto-estatistica" style="font-weight: 800;">Horas de Amor</div>
+            </div>
+            <div class="caixa-estatistica">
+                <div class="numero-estatistica">12</div>
+                <div class="texto-estatistica" style="font-weight: 800;">Meses Incríveis</div>
+            </div>
+            <div class="caixa-estatistica">
+                <div class="numero-estatistica">1</div>
+                <div class="texto-estatistica" style="font-weight: 800;">Amor Verdadeiro</div>
+            </div>
+        </div>
+
+        <div class="memorias">
+            <h2 class="titulo-secao">Nossa História ✨</h2>
+            <div class="grade-memoria">
+                <div class="cartao-memoria">
+                    <span class="icone-memoria">💕</span>
+                    <h3 class="titulo-memoria">Quando nos conhecemos</h3>
+                    <p class="texto-memoria">
+                       Desde o primeiro momento em que te vi, soube que era você a pessoa que me faria cada dia
+                       mais feliz.
+                    </p>
+                </div>
+                
+                <div class="cartao-memoria">
+                    <span class="icone-memoria">🥇</span>
+                    <h3 class="titulo-memoria">Primeiro "Eu Te Amo"</h3>
+                    <p class="texto-memoria">
+                        Se eu pudesse, teria dito "Eu te amo" mil vezes logo quando te conheci. É por você que eu
+                        me apaixonei e é com você que eu quero estar.
+                    </p>
+                </div>
+                
+                <div class="cartao-memoria">
+                    <span class="icone-memoria">⭐</span>
+                    <h3 class="titulo-memoria">Nossa Jornada</h3>
+                    <p class="texto-memoria">
+                        Nós vivemos muitos momentos juntos, sejam eles grandes ou pequenos, tristes ou felizes.
+                        Independente do que aconteça, sempre estaremos unidos.
+                    </p>
+                </div>
+                
+                <div class="cartao-memoria">
+                    <span class="icone-memoria">🏠</span>
+                    <h3 class="titulo-memoria">Meu Refúgio</h3>
+                    <p class="texto-memoria">
+                        Você é a pessoa que eu mais amo no mundo, a pessoa que me faz me sentir que a vida tem sentido.
+                        Com você, eu me sinto em casa, seguro e amado.
+                    </p>
+                </div>
+                
+                <div class="cartao-memoria">
+                    <span class="icone-memoria">💪</span>
+                    <h3 class="titulo-memoria">Superando Desafios</h3>
+                    <p class="texto-memoria">
+                        Mesmo nos momentos difíceis, o nosso amor nos maneteve fortes. Juntos, somos capazes de superar
+                        qualquer obstáculo que vier pela frente.
+                    </p>
+                </div>
+                
+                <div class="cartao-memoria">
+                    <span class="icone-memoria">🎁</span>
+                    <h3 class="titulo-memoria">Futuro Brilhante</h3>
+                    <p class="texto-memoria">
+                        Esse é apenas o começo da nossa história, o começo da vida que teremos juntos. Eu mal posso esperar
+                        para viver cada momento com você, estando presentes ou não.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="fotos">
+            <h2 class="titulo-secao">Nossos Momentos 📸</h2>
+            <div class="galeria-fotos">
+                <div class="moldura-foto">
+                    <div class="foto-exemplo"><img src="imagens/azkaban.jpg" alt=""></div>
+                </div>
+                <div class="moldura-foto">
+                    <div class="foto-exemplo"><img src="imagens/espelho.jpg" alt=""></div>
+                </div>
+                <div class="moldura-foto">
+                    <div class="foto-exemplo"><img src="imagens/pedido.jpg" alt=""></div>
+                </div>
+                <div class="moldura-foto">
+                    <div class="foto-exemplo"><img src="imagens/harry.jpg" alt=""></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="frases-amor">
+            <h2>Palavras do Coração 💌</h2>
+            <div class="lista-frases">
+                <div class="item-frase">
+                    "Você é a razão do meu sorriso todos os dias"
+                </div>
+                <div class="item-frase">
+                    "Em 365 dias, meu amor por você só cresceu"
+                </div>
+                <div class="item-frase">
+                    "Obrigado(a) por tornar cada dia mais especial"
+                </div>
+                <div class="item-frase">
+                    "Você é meu lugar favorito no mundo"
+                </div>
+                <div class="item-frase">
+                    "Com você, encontrei meu para sempre"
+                </div>
+                <div class="item-frase">
+                    "Te amo ontem, hoje e para sempre"
+                </div>
+            </div>
+        </div>
+
+        <div class="divisor-coracao">💖</div>
+
+        <div class="secao-final"  style="font-weight: 700;">
+            <h2>Para Você, Meu Amor</h2>
+            <p>
+                Hoje, dia 28 de Setembro, celebramos nosso primeiro ano juntos. Eu não posso nem descrever
+                a tamanha felicidade que isso me traz, mas de uma coisa você pode ter certeza: esse é apenas o
+                começo de tudo que nós vamos viver juntos. <span style="text-decoration: wavy underline;">Eu te amo</span>.
+            </p>
+            <p>
+                Você transformou a minha vida de uma forma que você nem imagina. Cada momento ao seu lado é um presente
+                do qual eu sou eternamente grato.
+            </p>
+            <p>
+                <strong>Aqui está para muitos e muitos anos de amor, felicidade e aventuras juntos!</strong>
+            </p>
+            <div class="assinatura">Com todo meu amor 💕
+                <p>Guilherme Silva Morais</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

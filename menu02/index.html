@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ritmos do Brasil - Hexágonos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            width: 100vw;
+            overflow-x: hidden;
+            overflow-y: auto;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            padding: 20px 10px;
+        }
+
+        .container {
+            position: relative;
+            width: 95%;
+            max-width: 1500px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 0;
+        }
+
+        .titulo {
+            font-size: 3em;
+            font-weight: 300;
+            letter-spacing: 15px;
+            margin-bottom: 35px;
+            color: #e8eaf6;
+            text-align: center;
+            opacity: 0;
+            animation: surgir 1.2s ease-out forwards;
+        }
+
+        .sub-titulo {
+            font-size: 1.2em;
+            font-weight: 400;
+            letter-spacing: 7px;
+            margin-bottom: 20px;
+            color: #cfd8dc;
+            text-align: center;
+            opacity: 0;
+            animation: surgir 1.5s ease-out forwards;
+        }
+
+        @keyframes surgir {
+            to { opacity: 1; }
+        }
+
+        .hexagono-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 15px 30px;
+            max-width: 1450px;
+            padding: 20px;
+        }
+
+        .hexagono-wrapper {
+            position: relative;
+            width: 150px;
+            height: 175px;
+            margin: 10px;
+            opacity: 0;
+            animation: entrar 0.6s ease-out forwards;
+        }
+
+        @keyframes entrar {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.7);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .hexagono-wrapper a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .hexagono-wrapper:nth-child(1) { animation-delay: 0.057s; }
+        .hexagono-wrapper:nth-child(2) { animation-delay: 0.114s; }
+        .hexagono-wrapper:nth-child(3) { animation-delay: 0.1521s; }
+        .hexagono-wrapper:nth-child(4) { animation-delay: 0.228s; }
+        .hexagono-wrapper:nth-child(5) { animation-delay: 0.2535s; }
+        .hexagono-wrapper:nth-child(6) { animation-delay: 0.342s; }
+        .hexagono-wrapper:nth-child(7) { animation-delay: 0.3549s; }
+        .hexagono-wrapper:nth-child(8) { animation-delay: 0.456s; }
+        .hexagono-wrapper:nth-child(9) { animation-delay: 0.4563s; }
+        .hexagono-wrapper:nth-child(10) { animation-delay: 0.57s; }
+        .hexagono-wrapper:nth-child(11) { animation-delay: 0.5577s; }
+        .hexagono-wrapper:nth-child(12) { animation-delay: 0.684s; }
+        .hexagono-wrapper:nth-child(13) { animation-delay: 0.6591s; }
+        .hexagono-wrapper:nth-child(14) { animation-delay: 0.798s; }
+        .hexagono-wrapper:nth-child(15) { animation-delay: 0.75105s; }
+        .hexagono-wrapper:nth-child(16) { animation-delay: 0.8112s; }
+        .hexagono-wrapper:nth-child(17) { animation-delay: 0.85119s; }
+        .hexagono-wrapper:nth-child(18) { animation-delay: 0.9126s; }
+        .hexagono-wrapper:nth-child(19) { animation-delay: 0.95133s; }
+
+        .hexagono {
+            width: 100%;
+            height: 100%;
+            background: rgba(30, 35, 55, 0.7);
+            backdrop-filter: blur(10px);
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            padding: 10px;
+        }
+
+        .hexagono::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), transparent);
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .hexagono:hover::before {
+            opacity: 1;
+        }
+
+        .hexagono:hover {
+            transform: scale(1.1) translateY(-5px);
+            background: rgba(40, 50, 80, 0.95);
+            border-color: currentColor;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            z-index: 10;
+        }
+
+        .aluno {
+            font-size: 1.3em;
+            font-weight: 700;
+            opacity: 0.5;
+            text-align: center;
+            margin-bottom: 5px;
+            transition: all 0.4s;
+            line-height: 1.2;
+        }
+
+        .hexagono:hover .aluno {
+            opacity: 1;
+            transform: scale(1.07);
+        }
+
+        .nome {
+            background: rgba(255, 255, 255, 0.07);
+            border-radius: 15px;
+            font-size: 0.9em;
+            font-weight: 700;
+            text-align: center;
+            letter-spacing: 1.7px;
+            text-transform: uppercase;
+            padding: 7px;
+            transition: all 0.4s;
+        }
+
+        /* Cores suaves e variadas */
+        .hexagono-wrapper:nth-child(1) .hexagono { color: #7ec8e3; }
+        .hexagono-wrapper:nth-child(2) .hexagono { color: #81c784; }
+        .hexagono-wrapper:nth-child(3) .hexagono { color: #ffd54f; }
+        .hexagono-wrapper:nth-child(4) .hexagono { color: #ff8a65; }
+        .hexagono-wrapper:nth-child(5) .hexagono { color: #ba68c8; }
+        .hexagono-wrapper:nth-child(6) .hexagono { color: #4fc3f7; }
+        .hexagono-wrapper:nth-child(7) .hexagono { color: #aed581; }
+        .hexagono-wrapper:nth-child(8) .hexagono { color: #ffb74d; }
+        .hexagono-wrapper:nth-child(9) .hexagono { color: #64b5f6; }
+        .hexagono-wrapper:nth-child(10) .hexagono { color: #e57373; }
+        .hexagono-wrapper:nth-child(11) .hexagono { color: #9575cd; }
+        .hexagono-wrapper:nth-child(12) .hexagono { color: #4db6ac; }
+        .hexagono-wrapper:nth-child(13) .hexagono { color: #fff176; }
+        .hexagono-wrapper:nth-child(14) .hexagono { color: #f06292; }
+        .hexagono-wrapper:nth-child(15) .hexagono { color: #7986cb; }
+        .hexagono-wrapper:nth-child(16) .hexagono { color: #a1887f; }
+        .hexagono-wrapper:nth-child(17) .hexagono { color: #90caf9; }
+        .hexagono-wrapper:nth-child(18) .hexagono { color: #c5e1a5; }
+        .hexagono-wrapper:nth-child(19) .hexagono { color: #ffcc80; }
+
+        ::-webkit-scrollbar {
+            background: rgb(19, 22, 37);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgb(55, 68, 91);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgb(64, 81, 110);
+        }
+
+        @media (max-width: 1024px) {
+            .titulo {
+                font-size: 1.6em;
+                letter-spacing: 8px;
+                margin-bottom: 20px;
+            }
+
+            .sub-titulo {
+                font-size: 1em;
+                letter-spacing: 4px;
+            }
+
+            .hexagono-wrapper {
+                width: 110px;
+                height: 130px;
+                margin: 6px;
+            }
+
+            .aluno {
+                font-size: 1em;
+            }
+
+            .nome {
+                font-size: 0.8em;
+                letter-spacing: 0.8px;
+                padding: 5px 3px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 15px 5px;
+            }
+
+            .titulo {
+                font-size: 1.3em;
+                letter-spacing: 4px;
+                margin-bottom: 15px;
+            }
+
+            .sub-titulo {
+                font-size: 0.9em;
+                letter-spacing: 3px;
+                margin-bottom: 15px;
+            }
+
+            .hexagono-grid {
+                gap: 8px 15px;
+                padding: 10px;
+            }
+
+            .hexagono-wrapper {
+                width: 90px;
+                height: 105px;
+                margin: 4px;
+            }
+
+            .aluno {
+                font-size: 0.85em;
+                margin-bottom: 3px;
+            }
+
+            .nome {
+                font-size: 0.65em;
+                letter-spacing: 0.5px;
+                padding: 4px 2px;
+            }
+
+            .hexagono {
+                padding: 8px 5px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px 5px;
+            }
+
+            .titulo {
+                font-size: 1.1em;
+                letter-spacing: 2px;
+                margin-bottom: 10px;
+            }
+
+            .sub-titulo {
+                font-size: 0.8em;
+                letter-spacing: 2px;
+                margin-bottom: 12px;
+            }
+
+            .hexagono-wrapper {
+                width: 75px;
+                height: 88px;
+                margin: 3px;
+            }
+
+            .hexagono-grid {
+                gap: 6px 10px;
+                padding: 5px;
+            }
+
+            .aluno {
+                font-size: 0.8em;
+                margin-bottom: 2px;
+            }
+
+            .nome {
+                font-size: 0.7em;
+                letter-spacing: 0.3px;
+                padding: 3px 2px;
+                border-radius: 8px;
+            }
+
+            .hexagono {
+                padding: 6px 3px;
+            }
+
+            .hexagono:hover {
+                transform: scale(1.08) translateY(-3px);
+            }
+        }
+
+        @media (max-width: 380px) {
+            .titulo {
+                font-size: 1em;
+                letter-spacing: 1px;
+            }
+
+            .sub-titulo {
+                font-size: 0.7em;
+                letter-spacing: 1.5px;
+            }
+
+            .hexagono-wrapper {
+                width: 65px;
+                height: 76px;
+                margin: 2px;
+            }
+
+            .aluno {
+                font-size: 0.7em;
+            }
+
+            .nome {
+                font-size: 0.6em;
+                letter-spacing: 0.2px;
+                padding: 2px 1px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container"> <!-- Container grandão que engloba tudo. -->
+        <h1 class="titulo">1º DSB</h1>
+        <h3 class="sub-titulo">Ritmos do Brasil</h3>
+        
+        <div class="hexagono-grid"> <!-- Container grandão que engloba todos os hexágonos. -->
+            <div class="hexagono-wrapper"> <!-- Cada hexágono tem esse wrapper porque serve pra aplicar a animação de entrada e uns bagui louco. -->
+                 <a href="sertanejo/index.html">
+                    <div class="hexagono">
+                        <div class="aluno">Ana<br>Júlia</div>
+                        <div class="nome">Sertanejo</div> <!-- Eu me dei ao trabalho de colocar tudo em ordem alfabética. -->
+                    </div>
+                 </a>
+            </div>
+
+            <div class="hexagono-wrapper"> <!-- Fazer esses containers foi mais difícil do q eu imaginava. -->
+                <a href="samba/index.html">
+                    <div class="hexagono">
+                        <div class="aluno">Ana<br>Laura</div>
+                        <div class="nome">Samba</div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="hexagono-wrapper">
+                <a href="rap/index.html">
+                    <div class="hexagono">
+                        <div class="aluno">Arthur<br>Catin</div>
+                        <div class="nome">Rap</div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="hexagono-wrapper">
+                <a href="mpb/index.html">
+                    <div class="hexagono">
+                        <div class="aluno">Carlos<br>Gabriel</div>
+                        <div class="nome">MPB</div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="hexagono-wrapper">
+                <a href="choro/index.html">
+                    <div class="hexagono">
+                        <div class="aluno">Clara<br>Loubet</div>
+                        <div class="nome">Choro</div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="hexagono-wrapper">
+                <a href="repente/index.html">
+                    <div class="hexagono">
+                        <div class="aluno">Eduardo Gonçalves</div>
+                        <div class="nome">Repente</div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="hexagono-wrapper">
+                <a href="rock/index.html">
+                    <div class="hexagono">
+                        <div class="aluno">Emanuel<br>Lima</div>
+                        <div class="nome">Rock</div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="hexagono-wrapper">
+                <a href="rap/index.html">
+                    <div class="hexagono">
+                        <div class="aluno">Arthur<br>Catin</div>
+                        <div class="nome">Bossa Nova</div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="hexagono-wrapper">
+                <a href="mpb/index.html">
+                    <div class="hexagono">
+                        <div class="aluno">Fernando<br>Henrique</div>
+                        <div class="nome">Forró</div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="hexagono-wrapper">
+                <a href="samba/index.html">
+                    <div class="hexagono">
+                        <div class="aluno">Gabriel<br>Xavier</div>
+                        <div class="nome">Piseiro</div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="hexagono-wrapper">
+                <a href="reggae/index.html">
+                    <div class="hexagono">
+                        <div class="aluno">Guilherme<br>Henrique</div>
+                        <div class="nome">Reggae</div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="hexagono-wrapper">
+                <a href="frevo/index.html">
+                    <div class="hexagono">
+                        <div class="aluno">Guilherme<br>Morais</div>
+                        <div class="nome">Frevo</div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="hexagono-wrapper">
+                <a href="baião/index.html">
+                    <div class="hexagono">
+                        <div class="aluno">Isis Priolli</div>
+                        <div class="nome">Baião</div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="hexagono-wrapper">
+                <a href="maracatu/index.html">
+                    <div class="hexagono">
+                        <div class="aluno">João<br>Emanuel</div>
+                        <div class="nome">Maracatu</div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="hexagono-wrapper">
+                <a href="funk/index.html">
+                    <div class="hexagono">
+                        <div class="aluno">João<br>Guilherme</div>
+                        <div class="nome">Funk</div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="hexagono-wrapper">
+                <a href="coco/index.html">
+                    <div class="hexagono">
+                        <div class="aluno">João<br>Pedro</div>
+                        <div class="nome">Coco</div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="hexagono-wrapper">
+                <a href="maxixe/index.html">
+                    <div class="hexagono">
+                        <div class="aluno">João<br>Victor</div>
+                        <div class="nome">Maxixe</div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="hexagono-wrapper">
+                <a href="lambada/index.html">
+                    <div class="hexagono">
+                        <div class="aluno">Jorge<br>Ottoboni</div>
+                        <div class="nome">Lambada</div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="hexagono-wrapper">
+                <a href="catira/index.html">
+                    <div class="hexagono">
+                        <div class="aluno">Nicolas<br>Franccini</div>
+                        <div class="nome">Catira</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
